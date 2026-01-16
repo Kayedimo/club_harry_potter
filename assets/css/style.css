@@ -1,0 +1,60 @@
+/* assets/css/style.css */
+/* Estilos personalizados del Club de Harry Potter */
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Colores de las casas de Hogwarts */
+.casa-gryffindor {
+    background: linear-gradient(135deg, #740001 0%, #ae0001 100%);
+    color: #ffc500;
+}
+
+.casa-slytherin {
+    background: linear-gradient(135deg, #1a472a 0%, #2a623d 100%);
+    color: #aaaaaa;
+}
+
+.casa-hufflepuff {
+    background: linear-gradient(135deg, #ecb939 0%, #f0c75e 100%);
+    color: #000000;
+}
+
+.casa-ravenclaw {
+    background: linear-gradient(135deg, #0e1a40 0%, #222f5b 100%);
+    color: #946b2d;
+}
+
+/* Cards con sombra */
+.shadow {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.shadow:hover {
+    transform: translateY(-5px);
+}
+
+/* Tablas */
+.table {
+    background-color: white;
+}
+
+/* Badges de estado */
+.badge {
+    padding: 0.5em 1em;
+    font-size: 0.9em;
+}
+
+/* Botones */
+.btn {
+    margin: 2px;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}

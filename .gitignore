@@ -1,0 +1,6 @@
+# No subir archivos temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# No subir configuraciones locales (crearemos variables de entorno)
