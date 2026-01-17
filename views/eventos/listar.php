@@ -20,15 +20,15 @@ if (isset($_GET['mensaje'])) {
             $tipo_mensaje_sistema = 'success';
             break;
         case 'eliminado':
-            $mensaje_sistema = '✅ Evento cancelado.';
-            $tipo_mensaje_sistema = 'warning';
+            $mensaje_sistema = '✅ Evento eliminado definitivamente.';
+            $tipo_mensaje_sistema = 'success';
             break;
         case 'no_encontrado':
             $mensaje_sistema = '❌ El evento no fue encontrado.';
             $tipo_mensaje_sistema = 'danger';
             break;
         case 'error_eliminar':
-            $mensaje_sistema = '❌ Error al cancelar el evento.';
+            $mensaje_sistema = '❌ Error al eliminar el evento.';
             $tipo_mensaje_sistema = 'danger';
             break;
     }
@@ -170,12 +170,12 @@ $eventos = $stmt->fetchAll();
                         </p>
                     </div>
                     <div class="card-footer bg-transparent">
-                        <a href="editar.php?id=<?php echo $evento['id']; ?>" 
-                           class="btn btn-sm btn-warning">✏️ Editar</a>
+                        <a href="actualizar.php?id=<?php echo $evento['id']; ?>" 
+                           class="btn btn-sm btn-warning">✏️ Actualizar</a>
                         <a href="eliminar.php?id=<?php echo $evento['id']; ?>" 
                            class="btn btn-sm btn-danger"
                            onclick="return confirm('¿Estás seguro de cancelar este evento?')">
-                           🗑️ Cancelar
+                           🗑️ Eliminar
                         </a>
                     </div>
                 </div>

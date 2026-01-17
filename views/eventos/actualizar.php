@@ -1,5 +1,5 @@
 <?php
-// views/eventos/editar.php - Formulario para editar un evento existente
+// views/eventos/actualizar.php - Formulario para actualizar un evento existente
 require_once '../../config/database.php';
 
 // Obtener conexión
@@ -84,7 +84,7 @@ if (!$evento) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Evento - Club Harry Potter</title>
+    <title>Actualizar Evento - Club Harry Potter</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
@@ -117,7 +117,7 @@ if (!$evento) {
             <div class="col-md-8">
                 <div class="card shadow">
                     <div class="card-header bg-warning text-dark">
-                        <h3>✏️ Editar Evento</h3>
+                        <h3>✏️ Actualizar Evento</h3>
                     </div>
                     <div class="card-body">
                         <!-- Mostrar mensaje si existe -->
@@ -129,7 +129,7 @@ if (!$evento) {
                         <?php endif; ?>
 
                         <!-- Formulario -->
-                        <form method="POST" action="editar.php?id=<?php echo $id; ?>">
+                        <form method="POST" action="actualizar.php?id=<?php echo $id; ?>">
                             <div class="mb-3">
                                 <label class="form-label">ID del Evento</label>
                                 <input type="text" class="form-control" value="<?php echo $evento['id']; ?>" disabled>
@@ -144,3 +144,53 @@ if (!$evento) {
 
                             <div class="mb-3">
                                 <label for="fecha" class="form-label">Fecha del Evento *</label>
+                                <input type="date" class="form-control" id="fecha" name="fecha" 
+                                       required value="<?php echo $evento['fecha']; ?>">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="descripcion" class="form-label">Descripción</label>
+                                <textarea class="form-control" id="descripcion" name="descripcion" 
+                                          rows="4"><?php echo htmlspecialchars($evento['descripcion']); ?></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="casa_organizadora" class="form-label">Casa Organizadora</label>
+                                <select class="form-select" id="casa_organizadora" name="casa_organizadora">
+                                    <option value="" <?php echo empty($evento['casa_organizadora']) ? 'selected' : ''; ?>>Ninguna (evento general)</option>
+                                    <option value="Gryffindor" <?php echo $evento['casa_organizadora'] == 'Gryffindor' ? 'selected' : ''; ?>>🦁 Gryffindor</option>
+                                    <option value="Slytherin" <?php echo $evento['casa_organizadora'] == 'Slytherin' ? 'selected' : ''; ?>>🐍 Slytherin</option>
+                                    <option value="Hufflepuff" <?php echo $evento['casa_organizadora'] == 'Hufflepuff' ? 'selected' : ''; ?>>🦡 Hufflepuff</option>
+                                    <option value="Ravenclaw" <?php echo $evento['casa_organizadora'] == 'Ravenclaw' ? 'selected' : ''; ?>>🦅 Ravenclaw</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="cupos" class="form-label">Cupos Disponibles</label>
+                                <input type="number" class="form-control" id="cupos" name="cupos" 
+                                       value="<?php echo $evento['cupos']; ?>" min="1" max="500">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="estado" class="form-label">Estado</label>
+                                <select class="form-select" id="estado" name="estado">
+                                    <option value="Proximo" <?php echo $evento['estado'] == 'Proximo' ? 'selected' : ''; ?>>Próximo</option>
+                                    <option value="Finalizado" <?php echo $evento['estado'] == 'Finalizado' ? 'selected' : ''; ?>>Finalizado</option>
+                                    <option value="Cancelado" <?php echo $evento['estado'] == 'Cancelado' ? 'selected' : ''; ?>>Cancelado</option>
+                                </select>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="listar.php" class="btn btn-secondary">❌ Cancelar</a>
+                                <button type="submit" class="btn btn-warning">💾 Guardar Cambios</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <?php
-// views/eventos/eliminar.php - Cambiar estado de evento a Cancelado
+// views/eventos/eliminar.php - Eliminar evento definitivamente
 require_once '../../config/database.php';
 
 // Verificar que se recibió un ID
@@ -25,9 +25,8 @@ try {
         exit;
     }
     
-    // Cambiar estado a Cancelado (soft delete)
-    // No eliminamos el registro, solo cambiamos su estado
-    $sql = "UPDATE eventos SET estado = 'Cancelado' WHERE id = :id";
+    // ELIMINAR DEFINITIVAMENTE el registro
+    $sql = "DELETE FROM eventos WHERE id = :id";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([':id' => $id]);
     

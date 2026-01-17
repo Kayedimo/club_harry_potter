@@ -1,5 +1,5 @@
 <?php
-// views/miembros/editar.php - Formulario para editar un miembro existente
+// views/miembros/actualizar.php - Formulario para actualizar un miembro existente
 require_once '../../config/database.php';
 
 // Obtener conexión
@@ -89,7 +89,7 @@ if (!$miembro) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Miembro - Club Harry Potter</title>
+    <title>Actualizar Miembro - Club Harry Potter</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
@@ -122,7 +122,7 @@ if (!$miembro) {
             <div class="col-md-8">
                 <div class="card shadow">
                     <div class="card-header bg-warning text-dark">
-                        <h3>✏️ Editar Miembro</h3>
+                        <h3>✏️ Actualizar Miembro</h3>
                     </div>
                     <div class="card-body">
                         <!-- Mostrar mensaje si existe -->
@@ -134,7 +134,7 @@ if (!$miembro) {
                         <?php endif; ?>
 
                         <!-- Formulario -->
-                        <form method="POST" action="editar.php?id=<?php echo $id; ?>">
+                        <form method="POST" action="actualizar.php?id=<?php echo $id; ?>">
                             <div class="mb-3">
                                 <label class="form-label">ID del Miembro</label>
                                 <input type="text" class="form-control" value="<?php echo $miembro['id']; ?>" disabled>

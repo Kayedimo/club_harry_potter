@@ -19,8 +19,8 @@ if (isset($_GET['mensaje'])) {
             $tipo_mensaje_sistema = 'success';
             break;
         case 'eliminado':
-            $mensaje_sistema = '✅ Miembro marcado como inactivo.';
-            $tipo_mensaje_sistema = 'warning';
+            $mensaje_sistema = '✅ Miembro eliminado definitivamente.';
+            $tipo_mensaje_sistema = 'success';
             break;
         case 'no_encontrado':
             $mensaje_sistema = '❌ El miembro no fue encontrado.';
@@ -191,8 +191,8 @@ $miembros = $stmt->fetchAll();
                                     <?php endif; ?>
                                 </td>
                                 <td>
-                                    <a href="editar.php?id=<?php echo $miembro['id']; ?>" 
-                                       class="btn btn-sm btn-warning">✏️ Editar</a>
+                                    <a href="actualizar.php?id=<?php echo $miembro['id']; ?>" 
+                                       class="btn btn-sm btn-warning">✏️ Actualizar</a>
                                     <a href="eliminar.php?id=<?php echo $miembro['id']; ?>" 
                                        class="btn btn-sm btn-danger"
                                        onclick="return confirm('¿Estás seguro de cambiar el estado de este miembro?')">

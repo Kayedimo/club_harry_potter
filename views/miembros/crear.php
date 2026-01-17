@@ -120,4 +120,58 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 <input type="email" class="form-control" id="email" name="email" 
                                        required maxlength="100"
                                        placeholder="ejemplo@hogwarts.com">
-                                <small
+                                <small class="text-muted">El email debe ser único</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="casa" class="form-label">Casa de Hogwarts *</label>
+                                <select class="form-select" id="casa" name="casa" required>
+                                    <option value="">Selecciona una casa...</option>
+                                    <option value="Gryffindor">🦁 Gryffindor</option>
+                                    <option value="Slytherin">🐍 Slytherin</option>
+                                    <option value="Hufflepuff">🦡 Hufflepuff</option>
+                                    <option value="Ravenclaw">🦅 Ravenclaw</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nivel" class="form-label">Nivel</label>
+                                <select class="form-select" id="nivel" name="nivel">
+                                    <option value="Estudiante">Estudiante</option>
+                                    <option value="Prefecto">Prefecto</option>
+                                    <option value="Premio Anual">Premio Anual</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="puntos" class="form-label">Puntos Iniciales</label>
+                                <input type="number" class="form-control" id="puntos" name="puntos" 
+                                       value="0" min="0" max="1000">
+                                <small class="text-muted">Puntos acumulados para su casa</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="estado" class="form-label">Estado</label>
+                                <select class="form-select" id="estado" name="estado">
+                                    <option value="Activo" selected>Activo</option>
+                                    <option value="Inactivo">Inactivo</option>
+                                </select>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="listar.php" class="btn btn-secondary">❌ Cancelar</a>
+                                <button type="submit" class="btn btn-success">💾 Guardar Miembro</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+                            

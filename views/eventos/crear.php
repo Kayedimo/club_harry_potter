@@ -136,3 +136,29 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 <label for="cupos" class="form-label">Cupos Disponibles</label>
                                 <input type="number" class="form-control" id="cupos" name="cupos" 
                                        value="50" min="1" max="500">
+                                <small class="text-muted">Número máximo de asistentes</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="estado" class="form-label">Estado</label>
+                                <select class="form-select" id="estado" name="estado">
+                                    <option value="Proximo" selected>Próximo</option>
+                                    <option value="Finalizado">Finalizado</option>
+                                    <option value="Cancelado">Cancelado</option>
+                                </select>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="listar.php" class="btn btn-secondary">❌ Cancelar</a>
+                                <button type="submit" class="btn btn-success">💾 Guardar Evento</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
